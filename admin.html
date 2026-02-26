@@ -1,0 +1,1793 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --dark-bg: #0f172a;
+      --dark-header: #0b1220;
+      --dark-card: #1e293b;
+      --dark-border: #334155;
+      --dark-text: #e6eef8;
+      --dark-meta: #94a3b8;
+      --dark-desc: #cbd5e1;
+      --light-bg: #f8fafc;
+      --light-header: #e2e8f0;
+      --light-card: #ffffff;
+      --light-border: #cbd5e1;
+      --light-text: #0f172a;
+      --light-meta: #475569;
+      --light-desc: #334155;
+      --transition: all 0.3s ease;
+      --radius: 12px;
+      --shadow: 0 4px 12px rgba(0,0,0,.1);
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--dark-bg);
+      color: var(--dark-text);
+      margin: 0;
+      padding: 0;
+      transition: var(--transition);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--dark-header);
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid var(--dark-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    #modeToggle {
+      background: var(--dark-border);
+      color: var(--dark-text);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #modeToggle:hover {
+      background: #475569;
+      transform: rotate(30deg);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    /* Search Container Styles - IMPROVED */
+    .search-section {
+      margin-top: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title i {
+      font-size: 1.1rem;
+    }
+
+    .search-container {
+      position: relative;
+      max-width: 500px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--dark-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--dark-border);
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .search-wrapper:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .search-box {
+      flex: 1;
+      padding: 0.85rem 1rem 0.85rem 3rem;
+      border: none;
+      background: transparent;
+      color: var(--dark-text);
+      font-size: 0.95rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .search-box::placeholder {
+      color: var(--dark-meta);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .search-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-right: 0.5rem;
+    }
+
+    .clear-search {
+      background: none;
+      border: none;
+      color: var(--dark-meta);
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .clear-search:hover {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+    }
+
+    .search-tips {
+      font-size: 0.8rem;
+      color: var(--dark-meta);
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .search-tips i {
+      color: var(--primary);
+    }
+
+    /* Search Filter Bar */
+    .search-filter-bar {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--dark-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--dark-border);
+      box-shadow: var(--shadow);
+    }
+
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .filter-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--dark-text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .reset-filters {
+      background: none;
+      border: none;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .reset-filters:hover {
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-tag {
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--primary);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid transparent;
+    }
+
+    .filter-tag:hover {
+      background: rgba(59, 130, 246, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .filter-tag.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .filter-tag .count {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.1rem 0.4rem;
+      border-radius: 10px;
+      font-size: 0.75rem;
+    }
+
+    /* Sort Options */
+    .sort-options {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .sort-title {
+      font-size: 0.85rem;
+      color: var(--dark-meta);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .sort-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .sort-btn {
+      background: var(--dark-bg);
+      border: 1px solid var(--dark-border);
+      color: var(--dark-text);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .sort-btn:hover {
+      background: rgba(59, 130, 246, 0.1);
+      border-color: var(--primary);
+    }
+
+    .sort-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Search Results Stats */
+    .search-results-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      background: rgba(16, 185, 129, 0.1);
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--success);
+    }
+
+    .results-count {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--dark-text);
+    }
+
+    .results-count i {
+      color: var(--success);
+    }
+
+    .results-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .results-action-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--dark-border);
+      color: var(--dark-text);
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .results-action-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--primary);
+    }
+
+    /* Card Styles */
+    .card {
+      background: var(--dark-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    form {
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--dark-meta);
+    }
+
+    form input, form textarea, form select {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--dark-border);
+      background: var(--dark-bg);
+      color: var(--dark-text);
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    form input:focus, form textarea:focus, form select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+
+    form button {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    form button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Games Grid */
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      min-height: 200px;
+    }
+
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border: 1px solid var(--dark-border);
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      border-color: var(--primary);
+    }
+
+    .game-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-body h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      color: var(--dark-text);
+      line-height: 1.3;
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      color: var(--dark-meta);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .desc {
+      flex: 1;
+      font-size: 0.9rem;
+      color: var(--dark-desc);
+      margin-bottom: 0.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .mod {
+      font-size: 0.8rem;
+      color: var(--warning);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      padding: 0.3rem 0.5rem;
+      background: rgba(245, 158, 11, 0.1);
+      border-radius: var(--radius-sm);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .tag {
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--primary);
+      padding: 0.2rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .tag:hover {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .stats {
+      font-size: 0.8rem;
+      color: var(--dark-meta);
+      margin: 0.3rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .stats i {
+      color: var(--primary);
+    }
+
+    .actions {
+      margin-top: auto;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .actions button {
+      flex: 1;
+      padding: 0.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .btn-edit {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-edit:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-delete {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-delete:hover {
+      background: var(--danger-hover);
+      transform: translateY(-2px);
+    }
+
+    /* No Results */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      color: var(--dark-meta);
+    }
+
+    .no-results i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+      color: var(--primary);
+    }
+
+    .no-results h3 {
+      margin: 0 0 0.5rem;
+      color: var(--dark-text);
+    }
+
+    .no-results p {
+      margin-bottom: 1rem;
+    }
+
+    .no-results .suggestions {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--dark-border);
+      background: var(--dark-card);
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 0.5rem 0.5rem 0 0.5rem;
+    }
+
+    .tab {
+      padding: 0.8rem 1.2rem;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: var(--transition);
+      font-weight: 500;
+      color: var(--dark-meta);
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+
+    .tab:hover {
+      color: var(--primary);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .tab.active {
+      border-bottom: 3px solid var(--primary);
+      color: var(--primary);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark-header);
+      color: var(--dark-meta);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--dark-border);
+      margin-top: 3rem;
+      transition: var(--transition);
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      margin: 0 0.5rem;
+      transition: var(--transition);
+    }
+
+    footer a:hover {
+      color: #60a5fa;
+      text-decoration: underline;
+    }
+
+    /* Light Mode */
+    body.light-mode {
+      background: var(--light-bg);
+      color: var(--light-text);
+    }
+
+    body.light-mode header {
+      background: var(--light-header);
+      color: var(--light-text);
+      border-bottom: 1px solid var(--light-border);
+    }
+
+    body.light-mode #modeToggle {
+      background: var(--light-border);
+      color: var(--light-text);
+    }
+
+    body.light-mode #modeToggle:hover {
+      background: #94a3b8;
+    }
+
+    body.light-mode .search-wrapper {
+      background: var(--light-card);
+      border-color: var(--light-border);
+    }
+
+    body.light-mode .search-box {
+      color: var(--light-text);
+    }
+
+    body.light-mode .search-box::placeholder {
+      color: var(--light-meta);
+    }
+
+    body.light-mode .search-filter-bar {
+      background: var(--light-card);
+      border-color: var(--light-border);
+    }
+
+    body.light-mode .filter-title {
+      color: var(--light-text);
+    }
+
+    body.light-mode .sort-btn {
+      background: var(--light-bg);
+      border-color: var(--light-border);
+      color: var(--light-text);
+    }
+
+    body.light-mode .sort-btn:hover {
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    body.light-mode .game-card {
+      border-color: var(--light-border);
+    }
+
+    body.light-mode .card-body h3 {
+      color: var(--light-text);
+    }
+
+    body.light-mode .meta {
+      color: var(--light-meta);
+    }
+
+    body.light-mode .desc {
+      color: var(--light-desc);
+    }
+
+    body.light-mode .stats {
+      color: var(--light-meta);
+    }
+
+    body.light-mode .search-results-stats {
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 12px;
+        margin: 15px auto;
+      }
+
+      .search-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-container {
+        max-width: 100%;
+      }
+
+      .section-title {
+        font-size: 1.1rem;
+      }
+
+      .games {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .game-card {
+        flex-direction: row;
+        height: auto;
+      }
+
+      .game-card img {
+        width: 120px;
+        height: 100%;
+        border-radius: var(--radius) 0 0 var(--radius);
+      }
+
+      .card-body {
+        padding: 0.8rem;
+      }
+
+      .search-filter-bar {
+        padding: 0.8rem;
+      }
+
+      .filter-tags {
+        gap: 0.4rem;
+      }
+
+      .filter-tag {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+      }
+
+      .sort-buttons {
+        gap: 0.4rem;
+      }
+
+      .sort-btn {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .game-card {
+        flex-direction: column;
+      }
+
+      .game-card img {
+        width: 100%;
+        height: 140px;
+        border-radius: var(--radius) var(--radius) 0 0;
+      }
+
+      .filter-tags {
+        justify-content: center;
+      }
+
+      .sort-buttons {
+        justify-content: center;
+      }
+
+      .search-results-stats {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: stretch;
+      }
+
+      .results-actions {
+        justify-content: center;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .game-card {
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(-10px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .search-wrapper:focus-within {
+      animation: slideIn 0.3s ease;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      background: var(--dark-card);
+      color: var(--dark-text);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      max-width: 350px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.success {
+      border-left: 4px solid var(--success);
+    }
+
+    .toast.error {
+      border-left: 4px solid var(--danger);
+    }
+
+    .toast i {
+      font-size: 18px;
+    }
+
+    .toast.success i {
+      color: var(--success);
+    }
+
+    .toast.error i {
+      color: var(--danger);
+    }
+
+    body.light-mode .toast {
+      background: var(--light-card);
+      color: var(--light-text);
+    }
+
+    @media (max-width: 480px) {
+      .toast {
+        left: 20px;
+        right: 20px;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fas fa-cog"></i> Admin Panel</h1>
+    <button id="modeToggle">🌙</button>
+  </header>
+
+  <div class="container">
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" data-tab="game-form"><i class="fas fa-gamepad"></i> Game</div>
+      <div class="tab" data-tab="maintenance-form"><i class="fas fa-tools"></i> Maintenance</div>
+      <div class="tab" data-tab="stats"><i class="fas fa-chart-bar"></i> Statistics</div>
+    </div>
+
+    <!-- Game Form -->
+    <div class="tab-content active" id="game-form">
+      <div class="section-title">
+        <i class="fas fa-plus-circle"></i>
+        <span>Add / Edit Game</span>
+      </div>
+      <form id="gameForm" class="card">
+        <input type="hidden" id="gameId">
+        <div class="form-group">
+          <label for="title"><i class="fas fa-heading"></i> Game Title</label>
+          <input type="text" id="title" placeholder="Enter game title" required>
+        </div>
+        <div class="form-group">
+          <label for="version"><i class="fas fa-code-branch"></i> Version</label>
+          <input type="text" id="version" placeholder="Example: 1.2.3">
+        </div>
+        <div class="form-group">
+          <label for="size"><i class="fas fa-weight-hanging"></i> Size</label>
+          <input type="text" id="size" placeholder="Example: 85 MB">
+        </div>
+        <div class="form-group">
+          <label for="coverUrl"><i class="fas fa-image"></i> Cover URL</label>
+          <input type="url" id="coverUrl" placeholder="https://example.com/image.jpg">
+        </div>
+        <div class="form-group">
+          <label for="apkUrl"><i class="fas fa-download"></i> APK URL</label>
+          <input type="url" id="apkUrl" placeholder="https://example.com/game.apk">
+        </div>
+        <div class="form-group">
+          <label for="description"><i class="fas fa-align-left"></i> Description</label>
+          <textarea id="description" placeholder="Game description" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="modFeature"><i class="fas fa-star"></i> Mod Features</label>
+          <textarea id="modFeature" placeholder="Available mod features" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="tags"><i class="fas fa-tags"></i> Tags (separate with commas)</label>
+          <input type="text" id="tags" placeholder="Example: action, adventure, mod">
+        </div>
+        <button type="submit"><i class="fas fa-save"></i> Save Game</button>
+      </form>
+    </div>
+
+    <!-- Maintenance Form -->
+    <div class="tab-content" id="maintenance-form">
+      <div class="section-title">
+        <i class="fas fa-tools"></i>
+        <span>Maintenance Settings</span>
+      </div>
+      <form id="maintenanceForm" class="card">
+        <div class="form-group">
+          <label for="status"><i class="fas fa-power-off"></i> Status</label>
+          <select id="status">
+            <option value="off">Disabled</option>
+            <option value="on">Enabled</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="messages"><i class="fas fa-comment"></i> Maintenance Messages (separate with line breaks)</label>
+          <textarea id="messages" placeholder="Enter maintenance messages" rows="4"></textarea>
+        </div>
+        <button type="submit"><i class="fas fa-save"></i> Save Settings</button>
+      </form>
+    </div>
+
+    <!-- Statistics -->
+    <div class="tab-content" id="stats">
+      <div class="section-title">
+        <i class="fas fa-chart-bar"></i>
+        <span>Download Statistics</span>
+      </div>
+      <div class="chart-container">
+        <div id="statsContent">
+          <div style="text-align: center; padding: 2rem;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+            <p>Loading statistics...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Section - IMPROVED -->
+    <div class="search-section">
+      <div class="search-header">
+        <div class="section-title">
+          <i class="fas fa-list"></i>
+          <span>Games List</span>
+        </div>
+        <div class="search-container">
+          <div class="search-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" 
+                   class="search-box" 
+                   id="searchInput" 
+                   placeholder="Search games by title, tags, description..."
+                   autocomplete="off"
+                   aria-label="Search games">
+            <div class="search-actions">
+              <button class="clear-search" id="clearSearch" title="Clear search" aria-label="Clear search">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          <div class="search-tips">
+            <i class="fas fa-lightbulb"></i>
+            <span>Tip: Search by title, tags, or description. Click tags to filter.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Filter Bar -->
+      <div class="search-filter-bar" id="searchFilterBar">
+        <div class="filter-header">
+          <div class="filter-title">
+            <i class="fas fa-filter"></i>
+            <span>Filter & Sort</span>
+          </div>
+          <button class="reset-filters" id="resetFilters">
+            <i class="fas fa-redo"></i>
+            <span>Reset All</span>
+          </button>
+        </div>
+
+        <!-- Tag Filters -->
+        <div class="filter-tags" id="filterTags">
+          <!-- Dynamic tags will be inserted here -->
+        </div>
+
+        <!-- Sort Options -->
+        <div class="sort-options">
+          <div class="sort-title">
+            <i class="fas fa-sort-amount-down"></i>
+            <span>Sort By:</span>
+          </div>
+          <div class="sort-buttons" id="sortButtons">
+            <!-- Dynamic sort buttons will be inserted here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Results Stats -->
+      <div class="search-results-stats" id="searchResultsStats">
+        <div class="results-count">
+          <i class="fas fa-info-circle"></i>
+          <span id="resultsText">Loading games...</span>
+        </div>
+        <div class="results-actions">
+          <button class="results-action-btn" id="exportBtn">
+            <i class="fas fa-download"></i>
+            <span>Export</span>
+          </button>
+          <button class="results-action-btn" id="refreshBtn">
+            <i class="fas fa-sync-alt"></i>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Games Grid -->
+    <div class="games" id="gamesList">
+      <div class="card game-card loading-state">
+        <div class="card-body" style="text-align: center; padding: 2rem;">
+          <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+          <p>Loading games data...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Maz Gunz Admin Panel. All rights reserved.</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toast-message">Operation successful</span>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+    import { 
+      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, 
+      serverTimestamp, setDoc, getDoc, query, orderBy, getDocs
+    } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBB4PZakOS7uXdoTz0R4iYCREp-87bpJU8",
+      authDomain: "ngelas-b454e.firebaseapp.com",
+      projectId: "ngelas-b454e",
+      storageBucket: "ngelas-b454e.firebasestorage.app",
+      messagingSenderId: "29330835258",
+      appId: "1:29330835258:web:8952699134cccdfc0df203",
+      measurementId: "G-WYZ3XQXH9H"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // DOM Elements
+    const gameForm = document.getElementById("gameForm");
+    const gamesList = document.getElementById("gamesList");
+    const maintenanceForm = document.getElementById("maintenanceForm");
+    const status = document.getElementById("status");
+    const messages = document.getElementById("messages");
+    const modeToggle = document.getElementById("modeToggle");
+    const statsContent = document.getElementById("statsContent");
+    
+    // Search Elements
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+    const searchFilterBar = document.getElementById("searchFilterBar");
+    const filterTags = document.getElementById("filterTags");
+    const sortButtons = document.getElementById("sortButtons");
+    const resetFilters = document.getElementById("resetFilters");
+    const searchResultsStats = document.getElementById("searchResultsStats");
+    const resultsText = document.getElementById("resultsText");
+    const exportBtn = document.getElementById("exportBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    let editId = null;
+    let allGames = [];
+    let currentSort = 'newest';
+    let activeTags = new Set();
+
+    function formatCount(num){
+      if(num >= 1e9) return (num/1e9).toFixed(1).replace(/\.0$/,"")+"B";
+      if(num >= 1e6) return (num/1e6).toFixed(1).replace(/\.0$/,"")+"M";
+      if(num >= 1e3) return (num/1e3).toFixed(1).replace(/\.0$/,"")+"k";
+      return num;
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      
+      toastMessage.textContent = message;
+      toast.className = 'toast show ' + type;
+      
+      const icon = toast.querySelector('i');
+      if (type === 'success') {
+        icon.className = 'fas fa-check-circle';
+      } else {
+        icon.className = 'fas fa-exclamation-circle';
+      }
+      
+      setTimeout(() => {
+        toast.className = 'toast';
+      }, 3000);
+    }
+
+    // Mode Toggle
+    if(localStorage.getItem("adminTheme")==="light"){
+      document.body.classList.add("light-mode");
+      modeToggle.textContent="☀️";
+    }
+    modeToggle.addEventListener("click",()=>{
+      document.body.classList.toggle("light-mode");
+      if(document.body.classList.contains("light-mode")){
+        localStorage.setItem("adminTheme","light");
+        modeToggle.textContent="☀️";
+      }else{
+        localStorage.setItem("adminTheme","dark");
+        modeToggle.textContent="🌙";
+      }
+    });
+
+    // Game Form
+    gameForm.addEventListener("submit",async(e)=>{
+      e.preventDefault();
+      const submitBtn = gameForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      
+      try{
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+        submitBtn.disabled = true;
+        
+        const data={
+          title:document.getElementById("title").value,
+          version:document.getElementById("version").value,
+          size:document.getElementById("size").value,
+          coverUrl:document.getElementById("coverUrl").value,
+          apkUrl:document.getElementById("apkUrl").value,
+          description:document.getElementById("description").value,
+          modFeature:document.getElementById("modFeature").value,
+          tags:document.getElementById("tags").value.split(",").map(t=>t.trim()).filter(Boolean),
+          updatedAt:serverTimestamp()
+        };
+        
+        if(editId){
+          await updateDoc(doc(db,"games",editId),data);
+          editId=null;
+          showToast('Game updated successfully', 'success');
+        }else{
+          data.createdAt=serverTimestamp();
+          data.downloadCount=0;
+          await addDoc(collection(db,"games"),data);
+          showToast('Game added successfully', 'success');
+        }
+        gameForm.reset();
+      }catch(err){
+        console.error("Save failed:",err);
+        showToast('Error saving game', 'error');
+      }finally{
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Load games
+    onSnapshot(collection(db,"games"),(snapshot)=>{
+      allGames = [];
+      snapshot.forEach(docSnap=>{
+        allGames.push({
+          id: docSnap.id,
+          ...docSnap.data()
+        });
+      });
+      
+      updateFiltersUI(allGames);
+      applySearchAndFilter();
+    });
+
+    // Display games
+    function displayGames(games) {
+      gamesList.innerHTML="";
+      
+      if (games.length === 0) {
+        const searchTerm = searchInput.value.trim();
+        gamesList.innerHTML = `
+          <div class="no-results">
+            <i class="fas fa-search"></i>
+            <h3>No Games Found</h3>
+            <p>${searchTerm ? `No results found for "${searchTerm}"` : 'No games available'}</p>
+            ${searchTerm ? `
+              <div class="suggestions">
+                <p>Suggestions:</p>
+                <ul style="text-align: left; display: inline-block; margin-top: 0.5rem;">
+                  <li>Check your spelling</li>
+                  <li>Try different keywords</li>
+                  <li>Clear search filters</li>
+                </ul>
+              </div>
+            ` : ''}
+          </div>
+        `;
+        return;
+      }
+      
+      games.forEach(game => {
+        const g = game;
+        const id = game.id;
+        const card = document.createElement("div");
+        card.className = "card game-card";
+        card.innerHTML = `
+          <img src="${g.coverUrl||"https://via.placeholder.com/400x200?text=No+Image"}" alt="${g.title}" onerror="this.src='https://via.placeholder.com/400x200?text=No+Image'">
+          <div class="card-body">
+            <h3>${g.title}</h3>
+            <div class="meta">
+              <span><i class="fas fa-code-branch"></i> ${g.version||"N/A"}</span>
+              <span><i class="fas fa-weight-hanging"></i> ${g.size||"N/A"}</span>
+            </div>
+            <p class="desc">${g.description||""}</p>
+            ${g.modFeature?`<p class="mod"><i class="fas fa-star"></i> ${g.modFeature}</p>`:""}
+            <div class="tags">${(g.tags&&g.tags.length>0)?g.tags.map(t=>`<span class="tag" data-tag="${t}">#${t}</span>`).join(""):""}</div>
+            <p class="stats"><i class="fas fa-download"></i> ${formatCount(g.downloadCount || 0)} downloads</p>
+            <div class="actions">
+              <button class="btn-edit" data-id="${id}"><i class="fas fa-edit"></i> Edit</button>
+              <button class="btn-delete" data-id="${id}"><i class="fas fa-trash"></i> Delete</button>
+            </div>
+          </div>`;
+        gamesList.appendChild(card);
+      });
+      
+      // Add event listeners
+      addGameCardEventListeners();
+    }
+
+    function addGameCardEventListeners() {
+      // Edit buttons
+      gamesList.querySelectorAll('.btn-edit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          editGame(btn.getAttribute('data-id'));
+        });
+      });
+      
+      // Delete buttons
+      gamesList.querySelectorAll('.btn-delete').forEach(btn => {
+        btn.addEventListener('click', () => {
+          deleteGame(btn.getAttribute('data-id'));
+        });
+      });
+      
+      // Tag clicks
+      gamesList.querySelectorAll('.tag').forEach(tag => {
+        tag.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const tagName = tag.getAttribute('data-tag');
+          toggleTagFilter(tagName);
+        });
+      });
+    }
+
+    async function editGame(id){
+      const ref=doc(db,"games",id);
+      const snap=await getDoc(ref);
+      if(snap.exists()){
+        const g=snap.data();
+        editId=id;
+        document.getElementById("gameId").value=id;
+        document.getElementById("title").value=g.title||"";
+        document.getElementById("version").value=g.version||"";
+        document.getElementById("size").value=g.size||"";
+        document.getElementById("coverUrl").value=g.coverUrl||"";
+        document.getElementById("apkUrl").value=g.apkUrl||"";
+        document.getElementById("description").value=g.description||"";
+        document.getElementById("modFeature").value=g.modFeature||"";
+        document.getElementById("tags").value=(g.tags||[]).join(",");
+        
+        // Switch to game form tab
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelector('[data-tab="game-form"]').classList.add('active');
+        document.getElementById('game-form').classList.add('active');
+        
+        document.getElementById('game-form').scrollIntoView({ behavior: 'smooth' });
+        showToast('Game edit form loaded', 'success');
+      }
+    }
+
+    async function deleteGame(id){
+      if(confirm("Are you sure you want to delete this game?")){
+        try {
+          await deleteDoc(doc(db,"games",id));
+          showToast('Game deleted successfully', 'success');
+        } catch (err) {
+          console.error("Delete failed:", err);
+          showToast('Failed to delete game', 'error');
+        }
+      }
+    }
+
+    // Maintenance Form
+    maintenanceForm.addEventListener("submit",async(e)=>{
+      e.preventDefault();
+      const submitBtn = maintenanceForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      
+      try{
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+        submitBtn.disabled = true;
+        
+        const msgs = messages.value.split("\n").map(m=>m.trim()).filter(Boolean);
+        await setDoc(doc(db,"settings","maintenance"),{
+          status:status.value,
+          messages:msgs,
+          updatedAt: serverTimestamp()
+        });
+        showToast("Maintenance settings saved!", 'success');
+      }catch(err){
+        console.error("Failed to save maintenance:",err);
+        showToast('Failed to save maintenance settings', 'error');
+      }finally{
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+
+    onSnapshot(doc(db,"settings","maintenance"),(snap)=>{
+      if(snap.exists()){
+        const data=snap.data();
+        status.value=data.status||"off";
+        messages.value=(data.messages||[]).join("\n");
+      }
+    });
+
+    // Search and Filter Functions
+    function filterGames(games, searchTerm) {
+      if (!searchTerm) return games;
+      
+      const term = searchTerm.toLowerCase().trim();
+      return games.filter(game => {
+        // Search in multiple fields
+        const fields = [
+          game.title,
+          game.description,
+          game.version,
+          game.modFeature,
+          ...(game.tags || [])
+        ];
+        
+        return fields.some(field => 
+          field && field.toString().toLowerCase().includes(term)
+        );
+      });
+    }
+
+    function applySort(games, sortType) {
+      const sortedGames = [...games];
+      
+      switch(sortType) {
+        case 'newest':
+          sortedGames.sort((a, b) => {
+            const dateA = a.createdAt?.toDate?.() || new Date(0);
+            const dateB = b.createdAt?.toDate?.() || new Date(0);
+            return dateB - dateA;
+          });
+          break;
+        case 'oldest':
+          sortedGames.sort((a, b) => {
+            const dateA = a.createdAt?.toDate?.() || new Date(0);
+            const dateB = b.createdAt?.toDate?.() || new Date(0);
+            return dateA - dateB;
+          });
+          break;
+        case 'downloads-desc':
+          sortedGames.sort((a, b) => (b.downloadCount || 0) - (a.downloadCount || 0));
+          break;
+        case 'downloads-asc':
+          sortedGames.sort((a, b) => (a.downloadCount || 0) - (b.downloadCount || 0));
+          break;
+        case 'a-z':
+          sortedGames.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+          break;
+        case 'z-a':
+          sortedGames.sort((a, b) => (b.title || '').localeCompare(a.title || ''));
+          break;
+        default:
+          sortedGames.sort((a, b) => {
+            const dateA = a.createdAt?.toDate?.() || new Date(0);
+            const dateB = b.createdAt?.toDate?.() || new Date(0);
+            return dateB - dateA;
+          });
+      }
+      
+      return sortedGames;
+    }
+
+    function filterByTags(games) {
+      if (activeTags.size === 0) return games;
+      
+      return games.filter(game => {
+        const gameTags = game.tags || [];
+        return Array.from(activeTags).every(tag => 
+          gameTags.includes(tag)
+        );
+      });
+    }
+
+    function updateFiltersUI(games) {
+      // Get all unique tags
+      const allTags = new Set();
+      games.forEach(game => {
+        if (game.tags && Array.isArray(game.tags)) {
+          game.tags.forEach(tag => allTags.add(tag));
+        }
+      });
+      
+      // Update tag filters
+      filterTags.innerHTML = '';
+      Array.from(allTags).slice(0, 15).forEach(tag => {
+        const count = games.filter(g => g.tags && g.tags.includes(tag)).length;
+        const isActive = activeTags.has(tag);
+        const tagElement = document.createElement('div');
+        tagElement.className = `filter-tag ${isActive ? 'active' : ''}`;
+        tagElement.innerHTML = `
+          <span>${tag}</span>
+          <span class="count">${count}</span>
+        `;
+        tagElement.addEventListener('click', () => toggleTagFilter(tag));
+        filterTags.appendChild(tagElement);
+      });
+      
+      // Update sort buttons
+      const sortOptions = [
+        { id: 'newest', label: 'Newest', icon: 'fa-clock' },
+        { id: 'oldest', label: 'Oldest', icon: 'fa-history' },
+        { id: 'downloads-desc', label: 'Most Downloaded', icon: 'fa-download' },
+        { id: 'downloads-asc', label: 'Least Downloaded', icon: 'fa-upload' },
+        { id: 'a-z', label: 'A to Z', icon: 'fa-sort-alpha-down' },
+        { id: 'z-a', label: 'Z to A', icon: 'fa-sort-alpha-up' }
+      ];
+      
+      sortButtons.innerHTML = '';
+      sortOptions.forEach(option => {
+        const isActive = currentSort === option.id;
+        const button = document.createElement('button');
+        button.className = `sort-btn ${isActive ? 'active' : ''}`;
+        button.innerHTML = `
+          <i class="fas ${option.icon}"></i>
+          <span>${option.label}</span>
+        `;
+        button.addEventListener('click', () => {
+          currentSort = option.id;
+          updateSortButtons();
+          applySearchAndFilter();
+        });
+        sortButtons.appendChild(button);
+      });
+    }
+
+    function updateSortButtons() {
+      sortButtons.querySelectorAll('.sort-btn').forEach(btn => {
+        const sortId = btn.querySelector('span').textContent.toLowerCase().replace(' ', '-');
+        btn.classList.toggle('active', currentSort === sortId);
+      });
+    }
+
+    function toggleTagFilter(tag) {
+      if (activeTags.has(tag)) {
+        activeTags.delete(tag);
+      } else {
+        activeTags.add(tag);
+      }
+      updateFiltersUI(allGames);
+      applySearchAndFilter();
+    }
+
+    function applySearchAndFilter() {
+      let filteredGames = allGames;
+      const searchTerm = searchInput.value.trim();
+      
+      // Apply search
+      if (searchTerm) {
+        filteredGames = filterGames(filteredGames, searchTerm);
+        clearSearch.style.display = 'flex';
+      } else {
+        clearSearch.style.display = 'none';
+      }
+      
+      // Apply tag filters
+      filteredGames = filterByTags(filteredGames);
+      
+      // Apply sort
+      filteredGames = applySort(filteredGames, currentSort);
+      
+      // Display results
+      displayGames(filteredGames);
+      
+      // Update results stats
+      updateResultsStats(filteredGames.length, searchTerm);
+    }
+
+    function updateResultsStats(resultCount, searchTerm) {
+      let stats = '';
+      
+      if (searchTerm && activeTags.size > 0) {
+        const tagsList = Array.from(activeTags).join(', ');
+        stats = `${resultCount} results for "${searchTerm}" with tags: ${tagsList}`;
+      } else if (searchTerm) {
+        stats = `${resultCount} results for "${searchTerm}"`;
+      } else if (activeTags.size > 0) {
+        const tagsList = Array.from(activeTags).join(', ');
+        stats = `${resultCount} games with tags: ${tagsList}`;
+      } else {
+        stats = `Showing ${resultCount} games`;
+      }
+      
+      resultsText.textContent = stats;
+      
+      // Show/hide search stats based on results
+      if (resultCount === 0 && !searchTerm && activeTags.size === 0) {
+        searchResultsStats.style.display = 'none';
+      } else {
+        searchResultsStats.style.display = 'flex';
+      }
+    }
+
+    // Search Event Listeners
+    searchInput.addEventListener('input', debounce(() => {
+      applySearchAndFilter();
+    }, 300));
+
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      applySearchAndFilter();
+      searchInput.focus();
+    });
+
+    resetFilters.addEventListener('click', () => {
+      searchInput.value = '';
+      activeTags.clear();
+      currentSort = 'newest';
+      updateFiltersUI(allGames);
+      applySearchAndFilter();
+      showToast('All filters reset', 'success');
+    });
+
+    exportBtn.addEventListener('click', () => {
+      const searchTerm = searchInput.value.trim();
+      let exportData = allGames;
+      
+      if (searchTerm) {
+        exportData = filterGames(exportData, searchTerm);
+      }
+      
+      exportData = filterByTags(exportData);
+      
+      const dataStr = JSON.stringify(exportData, null, 2);
+      const dataBlob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(dataBlob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `games-export-${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      
+      showToast(`Exported ${exportData.length} games`, 'success');
+    });
+
+    refreshBtn.addEventListener('click', () => {
+      applySearchAndFilter();
+      showToast('Games list refreshed', 'success');
+    });
+
+    // Debounce function for search
+    function debounce(func, wait) {
+      let timeout;
+      return function executedFunction(...args) {
+        const later = () => {
+          clearTimeout(timeout);
+          func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+      };
+    }
+
+    // Statistics Functions
+    const chartColors = [
+      '#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6',
+      '#06b6d4', '#ec4899', '#14b8a6', '#f97316', '#78716c'
+    ];
+
+    async function loadStatsPerTag(){
+      try {
+        statsContent.innerHTML = `
+          <div style="text-align: center; padding: 1rem;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 1rem;"></i>
+            <p>Loading statistics...</p>
+          </div>
+        `;
+        
+        const gamesSnapshot = await getDocs(collection(db, "games"));
+        let totalGames = 0;
+        let totalDownloads = 0;
+        const tagMap = {};
+        
+        gamesSnapshot.forEach(doc => {
+          const data = doc.data();
+          totalGames++;
+          totalDownloads += parseInt(data.downloadCount) || 0;
+          
+          if (data.tags && Array.isArray(data.tags)) {
+            data.tags.forEach(tag => {
+              tagMap[tag] = (tagMap[tag] || 0) + 1;
+            });
+          }
+        });
+        
+        const sortedTags = Object.entries(tagMap)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 10);
+        
+        statsContent.innerHTML = `
+          <div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+              <div style="background: rgba(59, 130, 246, 0.1); padding: 1.5rem; border-radius: var(--radius); border-left: 4px solid #3b82f6;">
+                <div style="font-size: 2rem; font-weight: bold; color: #3b82f6;">${totalGames}</div>
+                <div style="color: var(--dark-meta);">Total Games</div>
+              </div>
+              <div style="background: rgba(16, 185, 129, 0.1); padding: 1.5rem; border-radius: var(--radius); border-left: 4px solid #10b981;">
+                <div style="font-size: 2rem; font-weight: bold; color: #10b981;">${formatCount(totalDownloads)}</div>
+                <div style="color: var(--dark-meta);">Total Downloads</div>
+              </div>
+            </div>
+            
+            ${sortedTags.length > 0 ? `
+            <div style="margin-top: 2rem;">
+              <h4 style="margin-bottom: 1rem;">Top 10 Tags</h4>
+              <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                ${sortedTags.map(([tag, count], index) => {
+                  const percentage = (count / totalGames * 100).toFixed(1);
+                  const color = chartColors[index % chartColors.length];
+                  return `
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                      <div style="min-width: 100px; font-size: 0.9rem;">${tag}</div>
+                      <div style="flex: 1; height: 30px; background: rgba(148, 163, 184, 0.2); border-radius: 15px; overflow: hidden; position: relative;">
+                        <div style="height: 100%; border-radius: 15px; background: ${color}; width: ${percentage}%; transition: width 1s ease;"></div>
+                        <div style="position: absolute; right: 10px; top: 0; height: 100%; display: flex; align-items: center; font-size: 0.8rem; font-weight: 600;">
+                          ${count} games (${percentage}%)
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            ` : ''}
+          </div>
+        `;
+        
+      } catch (error) {
+        console.error("Error loading stats:", error);
+        statsContent.innerHTML = `
+          <div style="text-align: center; padding: 2rem;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem; color: var(--warning);"></i>
+            <h3>Error Loading Statistics</h3>
+            <p>Failed to load statistics data. Please try again later.</p>
+          </div>
+        `;
+      }
+    }
+
+    // Tab Switching
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabId = tab.getAttribute('data-tab');
+        
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        
+        tab.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+        
+        if (tabId === 'stats') {
+          loadStatsPerTag();
+        }
+      });
+    });
+
+    // Initialize
+    setTimeout(() => {
+      if (document.querySelector('[data-tab="stats"]').classList.contains('active')) {
+        loadStatsPerTag();
+      }
+    }, 500);
+  </script>
+</body>
+</html>
